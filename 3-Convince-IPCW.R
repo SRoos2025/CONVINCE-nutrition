@@ -91,6 +91,18 @@ cap_99 <- quantile(data_weight_allvisits[["ipcw"]], 0.99)
 data_weight_allvisits <- data_weight_allvisits %>%
     mutate(ipcw = pmin(ipcw, cap_99))
 
+#NOTE
+#The cumulative product should have been taken
+#This was not done in the publication results.
+#I have rerun all code from this point onwards adding this part of code on 26-10-2026. The resulting plots were exactly the same, no differences in the results.
+data_weight_all_visits %<>%
+group_by (.imp, id) %>%
+mutate(ipcw = cumprod(ipcw)
+       )%>%
+ungroup() 
+
+#and the same respective changes for data_weight_all_visits_imp
+
 #we try to make a density plot to see if weighing went well.
 unweightplot_weight_all_visits <- unweight_plot_ipcw(data_weight_allvisits)
 unweightplot_weight_all_visits
